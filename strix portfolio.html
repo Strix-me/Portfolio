@@ -1,0 +1,1142 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Portfolio of a UI/UX Designer and Illustrator specializing in intuitive digital experiences and visual storytelling.">
+    <title>Strix Design | UI/UX & Illustration</title>
+    
+    <!-- Using Inter font for UI -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+    <style>
+        /* --- CSS VARIABLES & RESET --- */
+        :root {
+            /* MONOCHROMATIC PALETTE (Black, White, Gray) */
+            --bg-body: #050505;     /* Almost pure black */
+            --bg-card: #121212;     /* Dark gray */
+            --bg-input: #262626;
+            
+            --text-main: #ffffff;   /* Pure white */
+            --text-muted: #888888;  /* Mid gray */
+            --text-accent: #ffffff; /* White accent */
+            
+            --border: #333333;
+            
+            --font-main: 'Inter', sans-serif;
+            --font-heading: 'Inter', sans-serif;
+            
+            --transition: all 0.4s cubic-bezier(0.25, 0.8, 0.25, 1);
+            --shadow: 0 10px 30px -10px rgba(0,0,0,0.8);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            background-color: var(--bg-body);
+            color: var(--text-main);
+            font-family: var(--font-main);
+            line-height: 1.6;
+            overflow-x: hidden;
+            transition: padding-top 0.3s ease; 
+        }
+
+        body.is-home {
+            padding-top: 0;
+        }
+
+        h1, h2, h3, h4 {
+            font-family: var(--font-heading);
+            letter-spacing: -0.5px;
+            font-weight: 700;
+        }
+
+        a {
+            text-decoration: none;
+            color: inherit;
+            transition: var(--transition);
+        }
+
+        ul {
+            list-style: none;
+        }
+
+        img {
+            max-width: 100%;
+            display: block;
+        }
+
+        /* --- PAGE VISIBILITY --- */
+        .page-section {
+            display: none;
+            min-height: calc(100vh - 90px - 100px);
+            animation: fadeIn 0.6s ease-out;
+            padding: 2rem 0;
+        }
+
+        .page-section.active {
+            display: block;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* --- UTILITIES --- */
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 1.5rem;
+        }
+
+        .section-title {
+            font-size: 2.5rem;
+            margin-bottom: 3rem;
+            position: relative;
+            display: inline-block;
+        }
+        
+        .section-title::after {
+            content: '';
+            display: block;
+            width: 100%;
+            height: 1px;
+            background: var(--text-muted);
+            margin-top: 15px;
+            opacity: 0.3;
+        }
+
+        .btn {
+            display: inline-block;
+            padding: 0.8rem 2rem;
+            background-color: transparent;
+            border: 1px solid var(--text-main);
+            color: var(--text-main);
+            border-radius: 0;
+            font-weight: 500;
+            cursor: pointer;
+            transition: var(--transition);
+            font-family: var(--font-main);
+            letter-spacing: 1px;
+            text-transform: uppercase;
+            font-size: 0.8rem;
+        }
+
+        .btn:hover {
+            background-color: var(--text-main);
+            color: var(--bg-body);
+            transform: translateY(-2px);
+        }
+
+        .btn-primary {
+            background-color: var(--text-main);
+            color: var(--bg-body);
+        }
+
+        .btn-primary:hover {
+            background-color: #d4d4d4;
+            border-color: #d4d4d4;
+        }
+
+        .btn-back {
+            margin-bottom: 2rem;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            font-size: 0.9rem;
+            border: none;
+            color: var(--text-muted);
+            padding-left: 0;
+            text-transform: none;
+        }
+        
+        .btn-back:hover {
+            color: var(--text-main);
+            background: none;
+            transform: translateX(-5px);
+        }
+
+        /* --- HEADER & NAV --- */
+        header {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            background-color: rgba(5, 5, 5, 0.9);
+            backdrop-filter: blur(12px);
+            z-index: 1000;
+            border-bottom: 1px solid var(--border);
+            height: 90px;
+            display: flex;
+            align-items: center;
+            transition: transform 0.4s ease-in-out;
+        }
+
+        header .container {
+            max-width: 100%;
+            padding: 0 2rem;
+        }
+
+        body.is-home header {
+            transform: translateY(-100%);
+        }
+
+        nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            width: 100%;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            height: 150px; /* Reduced from 200px to fit header */
+        }
+        
+        .logo img {
+            height: 100%;
+            width: auto;
+            /* I removed filter: invert(1) here. 
+               If your logo is black and disappears on the black background, 
+               add 'filter: invert(1);' back below. */
+            object-fit: contain;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 3rem;
+        }
+
+        .nav-links a {
+            font-size: 0.8rem;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            color: var(--text-muted);
+            position: relative;
+        }
+
+        .nav-links a:hover, .nav-links a.active {
+            color: var(--text-main);
+        }
+        
+        .nav-links a::after {
+            content: '';
+            position: absolute;
+            bottom: -5px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 0;
+            height: 1px;
+            background-color: var(--text-main);
+            transition: width 0.3s ease;
+        }
+
+        .nav-links a.active::after {
+            width: 100%;
+        }
+
+        .hamburger {
+            display: none;
+            cursor: pointer;
+        }
+
+        .bar {
+            display: block;
+            width: 25px;
+            height: 1px;
+            margin: 6px auto;
+            transition: all 0.3s ease-in-out;
+            background-color: var(--text-main);
+        }
+
+        /* --- HERO (Home Page) --- */
+        #home {
+            display: none;
+            height: 100vh;
+            width: 100%;
+            position: relative;
+            padding: 3rem;
+            flex-direction: row;
+            align-items: flex-end;
+            justify-content: space-between;
+        }
+        
+        #home.active {
+            display: flex; 
+        }
+
+        .landing-graphic {
+            width: 600px;
+            height: auto;
+            margin-bottom: 0;
+            margin-left: 100px; /* Adjusted margin */
+        }
+        
+        .landing-graphic img {
+            width: 100%;
+            height: auto;
+            /* I removed filter: invert(1) here. 
+               If your graphic is black and disappears, add 'filter: invert(1);' back below. */
+        }
+
+        .landing-nav {
+            display: flex;
+            flex-direction: column;
+            align-items: flex-end;
+            gap: 0;
+        }
+
+        .landing-link {
+            font-family: var(--font-heading);
+            font-size: clamp(5rem, 14vw, 11rem);
+            font-weight: 700;
+            color: var(--text-main);
+            line-height: 0.85;
+            text-transform: capitalize;
+            letter-spacing: -4px;
+            transition: transform 0.3s ease, color 0.3s ease;
+            position: relative;
+        }
+
+        .landing-link:hover {
+            color: #d4d4d4;
+            transform: translateX(-10px);
+        }
+
+        @media (max-width: 768px) {
+            #home {
+                padding: 1.5rem;
+                flex-direction: column-reverse;
+                justify-content: flex-start;
+                align-items: flex-start;
+            }
+            
+            .landing-nav {
+                align-items: flex-start;
+                margin-bottom: auto;
+                margin-top: 15vh;
+            }
+
+            .landing-link {
+                font-size: 18vw;
+                letter-spacing: -2px;
+            }
+
+            .landing-graphic {
+                width: 250px;
+                margin-top: auto;
+                margin-left: 0;
+            }
+        }
+
+        /* --- WORK GRID --- */
+        .projects-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(350px, 1fr));
+            gap: 3rem;
+        }
+
+        .project-card {
+            background-color: transparent;
+            border-radius: 0; 
+            overflow: hidden;
+            transition: var(--transition);
+            display: flex;
+            flex-direction: column;
+            cursor: pointer;
+            text-decoration: none;
+            color: inherit;
+            position: relative;
+        }
+
+        .project-card:hover {
+            transform: translateY(-5px);
+        }
+        
+        .project-thumbnail {
+            width: 100%;
+            height: 450px;
+            background-color: #1a1a1a;
+            overflow: hidden;
+            margin-bottom: 1.5rem;
+        }
+        
+        .project-thumbnail img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.6s ease, filter 0.6s ease;
+            filter: grayscale(100%) contrast(1.1);
+        }
+        
+        .project-card:hover .project-thumbnail img {
+            transform: scale(1.03);
+            filter: grayscale(0%) contrast(1);
+        }
+
+        .project-content {
+            padding: 0;
+            position: relative;
+            border-top: 1px solid #333;
+            padding-top: 1rem;
+        }
+
+        .project-category {
+            font-size: 0.7rem;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            color: var(--text-muted);
+            margin-bottom: 0.5rem;
+            display: block;
+        }
+
+        .project-title {
+            font-size: 1.4rem;
+            margin-bottom: 0.5rem;
+            color: var(--text-main);
+            font-weight: 400;
+        }
+        
+        .arrow-icon {
+            position: absolute;
+            top: 1.2rem;
+            right: 0;
+            opacity: 0;
+            transform: translateX(-10px);
+            transition: var(--transition);
+        }
+        
+        .project-card:hover .arrow-icon {
+            opacity: 1;
+            transform: translateX(0);
+        }
+
+        /* --- PROJECT DETAIL VIEW --- */
+        #project-detail-content {
+            background-color: transparent;
+        }
+
+        .detail-header {
+            margin-bottom: 4rem;
+            max-width: 900px;
+        }
+
+        .detail-category {
+            color: var(--text-muted);
+            text-transform: uppercase;
+            letter-spacing: 3px;
+            font-size: 0.8rem;
+            margin-bottom: 1.5rem;
+            display: block;
+        }
+
+        .detail-title {
+            font-size: 3.5rem;
+            color: var(--text-main);
+            margin-bottom: 2rem;
+            line-height: 1.1;
+        }
+
+        .detail-meta-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+            gap: 2rem;
+            margin-bottom: 3rem;
+            border-top: 1px solid var(--border);
+            border-bottom: 1px solid var(--border);
+            padding: 2rem 0;
+        }
+        
+        .meta-item h4 {
+            font-family: var(--font-main);
+            font-size: 0.75rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            color: var(--text-muted);
+            margin-bottom: 0.5rem;
+        }
+        
+        .meta-item p {
+            font-size: 0.95rem;
+        }
+
+        .detail-desc {
+            font-size: 1.2rem;
+            line-height: 1.8;
+            margin-bottom: 3rem;
+            color: #d0d0d0;
+            max-width: 800px;
+            font-weight: 300;
+        }
+
+        .detail-gallery {
+            display: flex;
+            flex-direction: column;
+            gap: 3rem;
+            margin-bottom: 4rem;
+        }
+
+        .detail-img {
+            overflow: hidden;
+        }
+        
+        .detail-img img {
+            width: 100%;
+            height: auto;
+        }
+        
+        .detail-caption {
+            font-size: 0.85rem;
+            color: var(--text-muted);
+            text-align: left;
+            margin-top: 1rem;
+            font-family: var(--font-main);
+            letter-spacing: 0.5px;
+        }
+
+        /* --- ABOUT PAGE --- */
+        .about-wrapper {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+        
+        .about-grid {
+            display: grid;
+            grid-template-columns: 300px 1.2fr 0.8fr; 
+            gap: 4rem;
+            align-items: start;
+        }
+
+        .about-photo {
+            width: 100%;
+            height: 400px;
+            background-color: #1a1a1a;
+            overflow: hidden;
+        }
+
+        .about-photo img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.6s ease, filter 0.6s ease;
+        }
+
+        .about-photo:hover img {
+            filter: grayscale(0%);
+            transform: scale(1.05);
+        }
+        
+        .about-text p {
+            margin-bottom: 2rem;
+            color: #b0b0b0;
+            font-size: 1.15rem;
+            font-weight: 300;
+        }
+        
+        .about-text strong {
+            color: var(--text-main);
+            font-weight: 500;
+        }
+
+        .skills-category {
+            margin-bottom: 3rem;
+        }
+        
+        .skills-category h4 {
+            font-family: var(--font-main);
+            font-size: 0.8rem;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            color: var(--text-main);
+            margin-bottom: 1.5rem;
+            border-bottom: 1px solid var(--border);
+            padding-bottom: 0.5rem;
+        }
+
+        .skills-list {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 1rem;
+        }
+
+        .skill-item {
+            font-size: 0.95rem;
+            color: var(--text-muted);
+            padding: 0.4rem 1rem;
+            border: 1px solid var(--border);
+        }
+
+        /* --- CONTACT PAGE --- */
+        .contact-wrapper {
+            max-width: 700px;
+            margin: 0 auto;
+            text-align: left;
+        }
+
+        .contact-form {
+            display: flex;
+            flex-direction: column;
+            gap: 2rem;
+            margin-top: 4rem;
+        }
+
+        .form-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 2rem;
+        }
+
+        .form-group {
+            display: flex;
+            flex-direction: column;
+            gap: 0.8rem;
+            position: relative;
+        }
+
+        .form-group label {
+            color: var(--text-muted);
+            font-size: 0.75rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .form-input, .form-textarea {
+            padding: 1rem 0;
+            background-color: transparent;
+            border: none;
+            border-bottom: 1px solid var(--border);
+            border-radius: 0;
+            color: var(--text-main);
+            font-family: inherit;
+            font-size: 1.1rem;
+            transition: var(--transition);
+        }
+
+        .form-input:focus, .form-textarea:focus {
+            outline: none;
+            border-color: var(--text-main);
+            background-color: transparent;
+        }
+        
+        .form-textarea {
+            resize: vertical;
+            min-height: 100px;
+        }
+
+        /* --- FOOTER --- */
+        footer {
+            text-align: left;
+            padding: 4rem 0;
+            color: var(--text-muted);
+            font-size: 0.85rem;
+            border-top: 1px solid var(--border);
+            margin-top: auto;
+        }
+        
+        .footer-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .social-icons {
+            display: flex;
+            gap: 1.5rem;
+            align-items: center;
+        }
+
+        .social-link {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--text-muted);
+            transition: var(--transition);
+        }
+
+        .social-link svg {
+            width: 20px;
+            height: 20px;
+            fill: currentColor;
+        }
+
+        .social-link:hover {
+            color: var(--text-main);
+            transform: translateY(-3px);
+        }
+
+        /* --- RESPONSIVE --- */
+        @media (max-width: 768px) {
+            .hamburger { display: block; z-index: 1001; }
+            .hamburger.active .bar:nth-child(2) { opacity: 0; }
+            .hamburger.active .bar:nth-child(1) { transform: translateY(8px) rotate(45deg); }
+            .hamburger.active .bar:nth-child(3) { transform: translateY(-6px) rotate(-45deg); }
+
+            .nav-links {
+                position: fixed;
+                left: -100%;
+                top: 0;
+                flex-direction: column;
+                background-color: #000;
+                width: 100%;
+                height: 100vh;
+                justify-content: center;
+                align-items: center;
+                transition: 0.3s;
+                z-index: 999;
+            }
+            .nav-links.active { left: 0; }
+            
+            .about-grid { grid-template-columns: 1fr; gap: 3rem;}
+            .about-photo { height: 350px; max-width: 100%; }
+            
+            .form-row { grid-template-columns: 1fr; gap: 1rem;}
+            
+            .detail-title { font-size: 2.5rem; }
+            .detail-meta-grid { grid-template-columns: 1fr 1fr; }
+            
+            .logo img { height: 35px; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Header -->
+    <header>
+        <div class="container">
+            <nav>
+                <!-- Replaced text logo with Signature Image -->
+                <a href="#home" class="logo">
+                    <!-- Updated with correct relative path -->
+                    <img src="assets/Logo.png" alt="Alex Signature">
+                </a>
+                
+                <ul class="nav-links">
+                    <li><a href="#projects" id="nav-projects">Portfolio</a></li>
+                    <li><a href="#about" id="nav-about">About</a></li>
+                    <li><a href="#contact" id="nav-contact">Contact</a></li>
+                </ul>
+
+                <div class="hamburger" onclick="toggleMenu()">
+                    <span class="bar"></span>
+                    <span class="bar"></span>
+                    <span class="bar"></span>
+                </div>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Main Content Area -->
+    <main class="container" id="main-content">
+
+        <!-- HOME PAGE (Landing) -->
+        <section id="home" class="page-section">
+            <!-- Left Graphic -->
+            <div class="landing-graphic">
+                <!-- Updated with correct relative path -->
+                <img src="assets/Logo.png" alt="Landing Graphic">
+            </div>
+
+            <!-- Right Navigation -->
+            <div class="landing-nav">
+                <a href="#projects" class="landing-link">Portfolio</a>
+                <a href="#about" class="landing-link">About</a>
+                <a href="#contact" class="landing-link">Contact</a>
+            </div>
+        </section>
+
+        <!-- WORK/PROJECTS PAGE -->
+        <section id="projects" class="page-section">
+            <h2 class="section-title">Case Studies</h2>
+            <div class="projects-grid" id="projects-grid-container">
+                <!-- Projects Injected via JS -->
+            </div>
+        </section>
+
+        <!-- PROJECT DETAIL PAGE -->
+        <section id="project-detail" class="page-section">
+            <a href="#projects" class="btn btn-back">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><line x1="19" y1="12" x2="5" y2="12"></line><polyline points="12 19 5 12 12 5"></polyline></svg>
+                Back to Index
+            </a>
+            <div id="project-detail-content">
+                <!-- Content Injected via JS -->
+            </div>
+        </section>
+
+        <!-- ABOUT PAGE -->
+        <section id="about" class="page-section">
+            <div class="about-wrapper">
+                <h2 class="section-title">Profile</h2>
+                <div class="about-grid">
+                    
+                    <!-- NEW: Photo Column -->
+                    <div class="about-photo">
+                        <!-- Updated with correct relative path -->
+                        <img src="assets/profile.JPG" alt="Abdulrazaq Femi-Sunmonu">
+                    </div>
+
+                    <!-- Updated Bio Text -->
+                    <div class="about-text">
+                        <p>
+                            <strong>Abdulrazaq Femi-Sunmonu</strong>, also known as <strong>Strix</strong>, is a Lagos-based Illustrator, Photographer, and Graphic Designer.
+                        </p>
+                        <p>
+                            Drawing inspiration from UK culture, Japanese art, Lagos life, and cinema, he creates work that blends illustration, design, and film photography into authentic, visually striking narratives.
+                        </p>
+                    </div>
+
+                    <!-- Skills Column -->
+                    <div>
+                        <div class="skills-category">
+                            <h4>Toolkit</h4>
+                            <div class="skills-list">
+                                <span class="skill-item">Figma</span>
+                                <span class="skill-item">Adobe Illustrator</span>
+                                <span class="skill-item">Adobe Photoshop</span>
+                                <span class="skill-item">Blender</span>
+                                <span class="skill-item">Adobe After Effects</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- CONTACT PAGE -->
+        <section id="contact" class="page-section">
+            <div class="contact-wrapper">
+                <h2 class="section-title">Inquiry</h2>
+                <p style="color: var(--text-muted); font-size: 1.1rem; font-weight: 300;">
+                   Get in touch with me.
+                   iamstrixme@gmail.com +234 0706 893 1002
+
+                </p>
+                
+                <form class="contact-form" onsubmit="event.preventDefault(); alert('Message sent successfully.');">
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="name">Name</label>
+                            <input type="text" id="name" class="form-input" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="email">Email</label>
+                            <input type="email" id="email" class="form-input" required>
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label for="subject">Subject</label>
+                        <input type="text" id="subject" class="form-input" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="message">Message</label>
+                        <textarea id="message" class="form-textarea" required></textarea>
+                    </div>
+                    <button type="submit" class="btn btn-primary" style="align-self: flex-start; margin-top: 1rem;">Submit Inquiry</button>
+                </form>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container footer-content">
+            <p>&copy; 2025 Abdulrazaq Femi-Sunmonu.</p>
+            
+            <div class="social-icons">
+                <!-- Behance -->
+                <a href="https://www.behance.net/strixme" class="social-link" aria-label="Behance">
+                    <svg viewBox="0 0 24 24"><path d="M8.228 15.016c1.764 0 3.097-1.164 3.097-3.096 0-1.92-1.282-2.97-3.239-2.97h-4.63v6.066h4.772zm-3.05-4.708h2.646c.866 0 1.377.373 1.377 1.455 0 1.132-.61 1.573-1.573 1.573H5.178V10.31zm6.983.333h5.717c-.118-1.572-1.199-2.221-2.673-2.221-1.611 0-2.695 1.14-2.695 3.419 0 2.299 1.258 3.557 3.638 3.557 1.808 0 2.951-.884 3.167-2.319h-1.67c-.236.727-.963 1.061-1.611 1.061-1.002 0-1.71-.59-1.827-1.497zm2.949-3.281c1.042 0 1.631.55 1.788 1.631h-3.697c.196-1.12.982-1.631 1.91-1.631zm-3.018-3.32h5.894v1.179h-5.894v-1.18z"/></svg>
+                </a>
+                
+                <!-- Instagram -->
+                <a href="#" class="http://instagram.com/strixme" aria-label="Instagram">
+                    <svg viewBox="0 0 24 24"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/></svg>
+                </a>
+
+                <!-- Twitter / X -->
+                <a href="https://x.com/Strixme" class="social-link" aria-label="Twitter">
+                    <svg viewBox="0 0 24 24"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg>
+                </a>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // --- DATA STORE ---
+        const projectsData = [
+        
+            {
+                id: 1,
+                title: "Sabrina Carpenter Fanart ",
+                category: "Illustration",
+                role: "Illustrator",
+                timeline: "3 Weeks",
+                tools: "Illustrator, Photoshop",
+                shortDesc: "Sabrina Carpenter Fanart",
+                fullDesc: "Sabrina Carpenter at the BritAwards",
+                images: [
+                    "assets/blendfants.jpg",
+                    "assets/famsns.jpg"
+                ],
+                links: { primary: "https://www.behance.net/gallery/225150395/Sabrina-Carpenter-Fanart", primaryLabel: "Behance", secondary: null, secondaryLabel: "" }
+            },
+             {
+                id: 2,
+                title: "Eleven ",
+                category: "Illustration",
+                role: "Illustrator",
+                timeline: "1 Week",
+                tools: "Photoshop",
+                shortDesc: "11 Stranger Things",
+                fullDesc: "Eleven from stranger things. Kanji Tranlates to 11.",
+                images: [
+                    "assets/11.jpg",
+                    "assets/el.png"
+                ],
+                links: { primary: "https://www.behance.net/gallery/150120311/11-Stranger-Things-Fan-Art", primaryLabel: "Behance", secondary: "https://www.artstation.com/artwork/RndW5A", secondaryLabel: "Artsation" }
+            },
+             {
+                id: 3,
+                title: "Irawo Lata ",
+                category: "Painting",
+                role: "Illustrator",
+                timeline: "3 Weeks",
+                tools: "Photoshop, Rebelle",
+                shortDesc: "Oil on Digital",
+                fullDesc: "Irawo Lata Digital oil on canvas",
+                images: [
+                    "assets/rlb.jpg",
+                    "assets/rl.jpg"
+                ],
+                links: { primary: "https://www.artstation.com/artwork/XgRJGy", primaryLabel: "Artstation", secondary: "", secondaryLabel: "" }
+            },
+            {
+                id: 4,
+                title: "Chapter4 ",
+                category: "UI",
+                role: "Product Designer",
+                timeline: "6 Months",
+                tools: "Figma",
+                shortDesc: "Nigerian Art Merch Website",
+                fullDesc: "Nigerian Artist Merch Marketplace",
+                images: [
+                    "assets/cf3.jpg",
+                    "assets/cf2.jpg",
+                    "assets/cf4.jpg",
+                    "assets/cf1.jpg"
+
+
+                ],
+                links: { primary: "https://www.figma.com/proto/DCoJO2uaGobEBIkhkGVapt/Chapter4?page-id=65%3A6&node-id=717-3971&viewport=442%2C166%2C0.07&t=cDGKZmCrBXyy7XGy-1&scaling=min-zoom&content-scaling=fixed&starting-point-node-id=717%3A5955&show-proto-sidebar=1", primaryLabel: "Figma", secondary: "", secondaryLabel: "" }
+            },
+            {
+                id: 5,
+                title: "NURTW MangaJump July(2025) Cover ",
+                category: "Illustration",
+                role: "Illustrator",
+                timeline: " 2 Weeks",
+                tools: "Photoshop",
+                shortDesc: "Yakuza Inspired Agbero",
+                fullDesc: "My Cover Variant for the July Issue of MangaJump",
+                images: [
+                    "assets/nurtwb.jpg",
+                    "assets/nurt.jpg"
+
+
+                ],
+                links: { primary: "https://www.behance.net/gallery/218705831/Apa-(Scar)", primaryLabel: "Behance", secondary: "https://www.artstation.com/artwork/nJ2bgr", secondaryLabel: "Artstation" }
+            },
+            {
+                id: 6,
+                title: "Lady Jessica Dune",
+                category: "Illustration",
+                role: "Illustrator",
+                timeline: " 2 Weeks",
+                tools: "Photoshop",
+                shortDesc: "Bene Gesserit",
+                fullDesc: "Lady Jessica. Queen, Reverend Mother, Bene Gesserit.",
+                images: [
+                    "assets/lj.jpg",
+                    "assets/ljf.jpg"
+
+
+                ],
+                links: { primary: "https://www.artstation.com/artwork/8b4VLx", primaryLabel: "Artstation", secondary: "", secondaryLabel: "" }
+            }
+
+
+            
+        ];
+
+        // --- RENDER PROJECTS ---
+        const projectsContainer = document.getElementById('projects-grid-container');
+
+        function renderProjects() {
+            projectsContainer.innerHTML = projectsData.map(project => `
+                <a href="#project/${project.id}" class="project-card">
+                    <div class="project-thumbnail">
+                        <img src="${project.images[0]}" alt="${project.title}">
+                    </div>
+                    <div class="project-content">
+                        <span class="project-category">${project.category}</span>
+                        <h3 class="project-title">${project.title}</h3>
+                        <p style="color: var(--text-muted); font-size: 0.95rem;">${project.shortDesc}</p>
+                        <!-- Arrow icon appears on hover -->
+                        <svg class="arrow-icon" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg>
+                    </div>
+                </a>
+            `).join('');
+        }
+
+        // --- RENDER DETAIL CONTENT ---
+        function renderProjectDetail(id) {
+            const project = projectsData.find(p => p.id === parseInt(id));
+            const detailContent = document.getElementById('project-detail-content');
+
+            if (!project) {
+                detailContent.innerHTML = '<p>Project not found.</p>';
+                return;
+            }
+            
+            // Build Images HTML
+            const imagesHtml = project.images.map((img, index) => `
+                <div class="detail-img">
+                    <img src="${img}" alt="${project.title} image ${index + 1}">
+                
+                </div>
+            `).join('');
+
+            // Build Actions
+            let actionsHtml = `<a href="${project.links.primary}" class="btn btn-primary" target="_blank">${project.links.primaryLabel}</a>`;
+            if (project.links.secondary) {
+                actionsHtml += `<a href="${project.links.secondary}" class="btn" target="_blank" style="margin-left: 1rem;">${project.links.secondaryLabel}</a>`;
+            }
+
+            detailContent.innerHTML = `
+                <div class="detail-header">
+                    <span class="detail-category">${project.category}</span>
+                    <h2 class="detail-title">${project.title}</h2>
+                    <div class="detail-meta-grid">
+                        <div class="meta-item">
+                            <h4>Role</h4>
+                            <p>${project.role}</p>
+                        </div>
+                        <div class="meta-item">
+                            <h4>Timeline</h4>
+                            <p>${project.timeline}</p>
+                        </div>
+                        <div class="meta-item">
+                            <h4>Tools</h4>
+                            <p>${project.tools}</p>
+                        </div>
+                    </div>
+                    <div class="detail-desc">
+                        <p>${project.fullDesc}</p>
+                    </div>
+                    <div class="detail-actions">
+                        ${actionsHtml}
+                    </div>
+                </div>
+
+                <div class="detail-gallery">
+                    ${imagesHtml}
+                </div>
+            `;
+        }
+
+        // --- HASH ROUTER ---
+        function handleHashChange() {
+            let hash = window.location.hash || '#home';
+            
+            // Handle Home Page Layout State
+            const body = document.body;
+            const mainContent = document.getElementById('main-content');
+            
+            if (hash === '#home') {
+                body.classList.add('is-home');
+                body.style.paddingTop = '0';
+                mainContent.classList.remove('container'); // Remove container constraint for full-screen home
+                mainContent.style.maxWidth = '100%';
+                mainContent.style.padding = '0';
+            } else {
+                body.classList.remove('is-home');
+                body.style.paddingTop = '90px'; // Restore header space
+                mainContent.classList.add('container');
+                mainContent.style.maxWidth = '1200px';
+                mainContent.style.padding = '0 1.5rem';
+            }
+
+            if (hash.startsWith('#project/')) {
+                const id = hash.split('/')[1];
+                renderProjectDetail(id);
+                hash = '#project-detail'; 
+            }
+
+            document.querySelectorAll('.page-section').forEach(page => {
+                page.classList.remove('active');
+            });
+
+            const pageId = hash.substring(1);
+            const activePage = document.getElementById(pageId);
+            
+            if (activePage) {
+                activePage.classList.add('active');
+                if (hash !== '#home') {
+                    window.scrollTo(0, 0);
+                }
+            }
+
+            document.querySelectorAll('.nav-links a').forEach(link => {
+                link.classList.remove('active');
+            });
+            
+            const activeLink = document.querySelector(`.nav-links a[href="${hash}"]`) 
+                             || document.querySelector(`.nav-links a[href="#projects"]`);
+            
+            if (hash === '#project-detail') {
+                 // Try to highlight projects nav if it exists
+                 const projNav = document.getElementById('nav-projects');
+                 if(projNav) projNav.classList.add('active');
+            } else if (activeLink) {
+                activeLink.classList.add('active');
+            }
+
+            closeMenu();
+        }
+
+        const hamburger = document.querySelector(".hamburger");
+        const navLinks = document.querySelector(".nav-links");
+
+        function toggleMenu() {
+            hamburger.classList.toggle("active");
+            navLinks.classList.toggle("active");
+        }
+
+        function closeMenu() {
+            hamburger.classList.remove("active");
+            navLinks.classList.remove("active");
+        }
+
+        window.addEventListener('DOMContentLoaded', () => {
+            renderProjects();
+            handleHashChange();
+        });
+
+        window.addEventListener('hashchange', handleHashChange);
+
+    </script>
+</body>
+</html>
